@@ -92,6 +92,8 @@ const fr = {
         "empty the queue?":     "Vider la file ?",
         "maximise the queue":   "Voir toute la file",
         "show the player":      "Voir le lecteur",
+        "enlarge the cover":    "Agrandir la pochette",
+        "back to the queue":    "Revenir à la file",
         "the queue is empty":   "La file est vide.",
         "clear queue":          "Vider la file",
         "follow playing":       "Suivre ce qui joue",

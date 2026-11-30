@@ -111,6 +111,8 @@ const ar = {
         "empty the queue?":     "هل تريد إفراغ القائمة؟",
         "maximise the queue":   "عرض القائمة كاملة",
         "show the player":      "عرض المشغل",
+        "enlarge the cover":    "تكبير الغلاف",
+        "back to the queue":    "العودة إلى قائمة التشغيل",
         "the queue is empty":   "قائمة التشغيل فارغة.",
         "clear queue":          "إفراغ القائمة",
         "follow playing":       "تتبّع ما يُشغَّل",

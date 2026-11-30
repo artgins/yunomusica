@@ -97,6 +97,8 @@ const es = {
         "clear queue":          "Vaciar la cola",
         "maximise the queue": "Ver la cola entera",
         "show the player":    "Ver el reproductor",
+        "enlarge the cover":  "Ampliar la carátula",
+        "back to the queue":  "Volver a la cola",
         "follow playing":       "Seguir lo que suena",
         "save as list":         "Guardar como lista",
         "already saved":        "Ya guardada, y sin cambios",

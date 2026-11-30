@@ -89,6 +89,8 @@ const de = {
         "clear queue":          "Warteschlange leeren",
         "maximise the queue": "Warteschlange groß",
         "show the player":    "Player zeigen",
+        "enlarge the cover":  "Cover vergrößern",
+        "back to the queue":  "Zurück zur Warteschlange",
         "follow playing":       "Dem Laufenden folgen",
         "save as list":         "Als Liste speichern",
         "already saved":        "Bereits gespeichert und unverändert",

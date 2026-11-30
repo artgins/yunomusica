@@ -29,6 +29,13 @@ the queue. Nothing fades or slides, here or anywhere: covers, title and facts
 change at once, as every state change in a Yuneta GUI does (the facts still
 take turns on their own, every few seconds).
 
+A tap on the cover makes it large. The queue folds away, and the cover takes the
+free space above the title, the seek bar and the transport. On a phone in
+landscape, the player goes next to the cover. A second tap on the cover, Escape
+or the Back button brings the queue back. The Back button closes only the large
+cover, as it closes a dialog. The large cover also closes when you go to another
+screen.
+
 ### What is sounding, drawn from the sound
 
 Beside the title (under it on a phone) there is a live picture of the audio

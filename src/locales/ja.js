@@ -82,6 +82,8 @@ const ja = {
         "empty the queue?":     "キューを空にしますか？",
         "maximise the queue":   "キュー全体を見る",
         "show the player":      "プレーヤーを表示",
+        "enlarge the cover":    "ジャケットを拡大",
+        "back to the queue":    "キューに戻る",
         "the queue is empty":   "キューは空です。",
         "clear queue":          "キューを空にする",
         "follow playing":       "再生中の曲を追う",

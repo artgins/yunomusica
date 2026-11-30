@@ -8,6 +8,8 @@
  *
  *        1. The transport. Play/pause, previous, next, shuffle, repeat,
  *           the title of what is sounding, the cover, and a seek bar.
+ *           A tap on the cover enlarges it over the space of the queue,
+ *           with the transport still under it.
  *        2. The queue, right below it — the deck proper. It is what the
  *           user loaded, in the order they want it: rows can be played,
  *           moved up and down, and taken out while the music keeps going.
@@ -32,7 +34,11 @@ import {
     html_markup,
 } from "@yuneta/gobj-js";
 
-import {yui_shell_of, yui_shell_navigate} from "@yuneta/gobj-ui/src/c_yui_shell.js";
+import {
+    yui_shell_of, yui_shell_navigate,
+    yui_shell_register_overlay, yui_shell_overlay_dismissed,
+    yui_shell_push_escape, yui_shell_pop_escape,
+} from "@yuneta/gobj-ui/src/c_yui_shell.js";
 
 import {
     subscribe,
@@ -160,6 +166,9 @@ let PRIVATE_DATA = {
     unsub_cov:  null,   // the cover hunt: its offer, and what it finds
     confirm_clear: false,   // "empty the queue?" is standing
     maxq:       false,      // the queue, given the whole screen
+    bigart:     false,      // the cover, given the whole screen
+    bigart_overlay: null,   // its entry in the shell's history (Back)
+    bigart_escape:  null,   // its handler on the shell's Escape stack
     unsub_ins:  null,   // the browser will let us offer an install
     unsub_st:   null,   // hearts and play counts, which the rows show
     $now:       null,   // the transport card and the bars under it
@@ -489,12 +498,26 @@ function build_card(gobj)
         createElement2(["img", {class: "MUS_DECKART_L", alt: ""}])
     ];
 
+    /*  The tile is a button: a tap gives the cover the screen, with the
+        player under it, and a second tap gives it back. A real <button>
+        and not a div with a click handler, so a keyboard and a reader
+        reach it as what it is. */
     priv.$art = createElement2(
-        ["div", {class: "MUS_DECKART is-empty"}, [
+        ["button", {
+                class: "MUS_DECKART is-empty",
+                type: "button",
+                "aria-pressed": "false",
+                ...named("enlarge the cover")
+            }, [
             priv.$art_l[0],
             priv.$art_l[1],
-            ["span", {class: "MUS_DECKART_GLYPH"}, "♪"]
-        ]]);
+            ["span", {class: "MUS_DECKART_GLYPH", "aria-hidden": "true"}, "♪"]
+        ], {click: () => set_bigart(gobj, !priv.bigart)}]);
+
+    /*  The tile's box. In the normal banner it is only the tile's
+        place in the row; with the cover enlarged it is the space the
+        cover has to fill, and the tile sizes itself from it. */
+    let $artbox = createElement2(["div", {class: "MUS_DECKARTBOX"}, [priv.$art]]);
 
     priv.$title = createElement2(["h2", {class: "MUS_DECKTITLE"}, ""]);
     priv.$sub   = createElement2(["p", {class: "MUS_DECKSUB"}, ""]);
@@ -517,7 +540,7 @@ function build_card(gobj)
                 [priv.$bg_l[0], priv.$bg_l[1]]],
             ["div", {class: "MUS_DECKBODY"}, [
                 ["div", {class: "MUS_DECKHEAD"},
-                    [priv.$art, priv.$meta, priv.viz.$el]],
+                    [$artbox, priv.$meta, priv.viz.$el]],
                 /*  The scrub bar is a bar you can aim at: tall enough
                     to hold the envelope of what has sounded and to take
                     a thumb, with the clock inside it rather than on a
@@ -628,7 +651,9 @@ function run_viz(gobj)
         here rather than only at the tap that changed it. */
     priv.viz.sync();
 
-    if(is_playing() || temp_track()) {
+    /*  With the cover enlarged the visualizer is not on screen: the
+        cover is the picture there. */
+    if(!priv.bigart && (is_playing() || temp_track())) {
         priv.viz.start();
     } else {
         priv.viz.stop();
@@ -1590,6 +1615,68 @@ function toggle_maxq(gobj)
         $c.classList.toggle("is-maxq", priv.maxq);
     }
     paint_queue(gobj);
+}
+
+/***************************************************************
+ *  The cover, given the screen: the opposite of the maximised
+ *  queue. A tap on the tile hides the queue and lets the cover
+ *  grow as large as the screen allows, with the title, the seek
+ *  bar and the transport still under it. A tap on the cover, the
+ *  Back button or Escape gives the queue back.
+ *
+ *  Back closes it because on a phone this looks like a picture
+ *  opened from the deck, and Back is what closes a picture. Left
+ *  to the browser, Back would leave the deck altogether. So it
+ *  registers with the shell like a dialog does — and like a
+ *  dialog it closes when the user goes to another screen.
+ *
+ *  `from_shell`: the shell closed it (Back, a navigation, the
+ *  shell stopping) and has already dealt with its history entry.
+ ***************************************************************/
+function set_bigart(gobj, on, from_shell)
+{
+    let priv = gobj.priv;
+    if(priv.bigart === on) {
+        return;
+    }
+    priv.bigart = on;
+
+    let $c = gobj_read_attr(gobj, "$container");
+    if($c) {
+        /*  On the deck root, like is-maxq: the queue below the card
+            folds, and the bars under the card stay. */
+        $c.classList.toggle("is-bigart", on);
+    }
+    let key = on ? "back to the queue" : "enlarge the cover";
+    priv.$art.setAttribute("aria-pressed", on ? "true" : "false");
+    for(const [attr, value] of Object.entries(named(key))) {
+        priv.$art.setAttribute(attr, value);
+    }
+
+    let shell = yui_shell_of(gobj);
+    if(on) {
+        if(shell) {
+            const close = () => set_bigart(gobj, false, true);
+            priv.bigart_overlay = yui_shell_register_overlay(shell, close);
+            priv.bigart_escape = () => set_bigart(gobj, false);
+            yui_shell_push_escape(shell, "overlay", priv.bigart_escape, close);
+        }
+    } else {
+        if(shell && priv.bigart_escape) {
+            yui_shell_pop_escape(shell, priv.bigart_escape);
+        }
+        priv.bigart_escape = null;
+        if(shell && priv.bigart_overlay && !from_shell) {
+            yui_shell_overlay_dismissed(shell, priv.bigart_overlay);
+        }
+        priv.bigart_overlay = null;
+    }
+
+    run_viz(gobj);
+    if(!on) {
+        /*  The queue comes back: put what is sounding in view again. */
+        follow_now(gobj, true);
+    }
 }
 
 function toggle_follow(gobj)

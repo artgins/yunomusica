@@ -87,6 +87,8 @@ const hi = {
         "empty the queue?":     "क़तार ख़ाली करें?",
         "maximise the queue":   "पूरी क़तार देखें",
         "show the player":      "प्लेयर दिखाएँ",
+        "enlarge the cover":    "कवर बड़ा करें",
+        "back to the queue":    "कतार पर लौटें",
         "the queue is empty":   "कतार खाली है।",
         "clear queue":          "कतार खाली करें",
         "follow playing":       "जो बज रहा है उसका अनुसरण करें",

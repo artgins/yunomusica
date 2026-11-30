@@ -53,6 +53,7 @@ const TESTS = [
     {name: "emptyq",    what: "vaciar la cola pregunta antes"},
     {name: "qline",     what: "la l\u00ednea de la cola: vaciar a un lado, ver la cola entera al otro"},
     {name: "deckq",     what: "la cola no repite, lo dice, y puede ocupar la pantalla"},
+    {name: "bigart",    what: "un toque en la car\u00e1tula la amplía con el reproductor debajo, y vuelve"},
     {name: "addsrc",    what: "a\u00f1adir fuente no duplica nada, y lee una carpeta cada vez"},
     {name: "storage",   what: "otra pestaña no deja sin almacenamiento"},
     {name: "firefox",   what: "Firefox lee la música sin contestar al permiso"},

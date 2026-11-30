@@ -102,6 +102,8 @@ const en = {
         "clear queue":          "Clear the queue",
         "maximise the queue": "Maximise the queue",
         "show the player":    "Show the player",
+        "enlarge the cover":  "Enlarge the cover",
+        "back to the queue":  "Back to the queue",
         "follow playing":       "Follow what is playing",
         "save as list":         "Save as list",
         "already saved":        "Already saved, and unchanged",

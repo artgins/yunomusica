@@ -6,6 +6,15 @@ Each release of `@yuneta/gobj-ui` reaches this app through gobj-ui's deploy
 round, which raises the range and the third number of the app's version, and
 builds, tests and deploys it; the line of each round is written here after it.
 
+## 2.37.44 — 2026-11-30
+
+- A tap on the cover of the player makes the cover large. The queue goes away, and the
+  cover takes the free space above the title, the seek bar and the transport. On a phone in
+  landscape, the player goes next to the cover. A second tap on the cover, Escape or the
+  Back button brings the queue back. The Back button closes only the large cover and does
+  not leave the player. A move to another screen also closes it. The new test `bigart`
+  measures the layout in portrait and in landscape, and the four ways back.
+
 ## 2.37.43 — 2026-11-30
 
 - gobj-ui `^7.32.13`: the title of a confirm dialog keeps the case of its translation.

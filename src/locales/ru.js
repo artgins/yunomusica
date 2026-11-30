@@ -97,6 +97,8 @@ const ru = {
         "empty the queue?":     "Очистить очередь?",
         "maximise the queue":   "Показать всю очередь",
         "show the player":      "Показать проигрыватель",
+        "enlarge the cover":    "Увеличить обложку",
+        "back to the queue":    "Вернуться к очереди",
         "the queue is empty":   "Очередь пуста.",
         "clear queue":          "Очистить очередь",
         "follow playing":       "Следовать за играющим",

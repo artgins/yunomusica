@@ -92,6 +92,8 @@ const pt = {
         "empty the queue?":     "Esvaziar a fila?",
         "maximise the queue":   "Ver a fila inteira",
         "show the player":      "Ver o reprodutor",
+        "enlarge the cover":    "Ampliar a capa",
+        "back to the queue":    "Voltar à fila",
         "the queue is empty":   "A fila está vazia.",
         "clear queue":          "Esvaziar a fila",
         "follow playing":       "Acompanhar o que toca",

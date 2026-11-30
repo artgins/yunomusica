@@ -662,6 +662,20 @@
     color: var(--bulma-text-weak, #8a8a8a);
     overflow: hidden;
     box-shadow: 0 10px 26px -14px var(--mus-accent-2);
+    /*  It is a <button> (a tap enlarges the cover): none of a button's
+        own look. */
+    border: 0;
+    padding: 0;
+    font-family: inherit;
+    cursor: zoom-in;
+}
+.MUS_DECKART:focus-visible {
+    outline: 2px solid var(--mus-accent);
+    outline-offset: 2px;
+}
+.MUS_DECKARTBOX {
+    flex: none;
+    display: flex;
 }
 .MUS_DECKART_L {
     position: absolute;
@@ -684,6 +698,81 @@
     .MUS_DECKART { width: 64px; height: 64px; font-size: 22px; }
 }
 .MUS_DECKMETA { flex: 1; min-width: 0; }
+
+/*======================================================================
+ *      The cover, given the screen (a tap on the tile)
+ *
+ *  The queue folds away and the card takes its height. In the card the
+ *  cover goes first and takes every pixel the title, the seek bar and
+ *  the transport do not need. The tile is square at the size of the
+ *  smaller side of its box: the box is a size container, and the tile
+ *  reads its width and height from it (cqw, cqh).
+ *
+ *  The bars under the card (authorise a folder, a new build) stay, as
+ *  they do with the maximised queue: they are not part of the queue.
+ *====================================================================*/
+.MUS_DECK.is-bigart .MUS_DECKSCROLL { display: none; }
+.MUS_DECK.is-bigart .MUS_NOWCARD,
+.MUS_DECK.is-bigart .MUS_DECKCARD,
+.MUS_DECK.is-bigart .MUS_DECKBODY {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+/*  The deck has no padding at the bottom: the queue scrolls to the edge.
+    The card does not scroll, and it must not touch the nav bar. */
+.MUS_DECK.is-bigart .MUS_NOWCARD { padding-bottom: 0.75rem; }
+.MUS_DECK.is-bigart .MUS_DECKHEAD {
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0.9rem;
+}
+.MUS_DECK.is-bigart .MUS_DECKARTBOX {
+    flex: 1 1 0;
+    min-height: 0;
+    container-type: size;
+    display: grid;
+    place-items: center;
+}
+.MUS_DECK.is-bigart .MUS_DECKART {
+    width: min(100cqw, 100cqh);
+    height: min(100cqw, 100cqh);
+    border-radius: 18px;
+    font-size: min(30cqw, 30cqh);
+    box-shadow: 0 18px 44px -20px var(--mus-accent-2);
+    cursor: zoom-out;
+}
+/*  The cover is the picture here; the visualizer would compete with it. */
+.MUS_DECK.is-bigart .MUS_VIZ { display: none; }
+.MUS_DECK.is-bigart .MUS_DECKMETA {
+    flex: none;
+    text-align: center;
+}
+.MUS_DECK.is-bigart .MUS_FACT {
+    inset-inline: 0;
+    justify-content: center;
+}
+/*  A phone in landscape: a column has no height to give the cover. The
+    cover takes the start half, and the rest is stacked beside it. The
+    head stops being a box (display: contents), so the cover, the title,
+    the seek bar and the transport are all cells of one grid. */
+@media (max-height: 520px) {
+    .MUS_DECK.is-bigart .MUS_DECKBODY {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+        grid-template-rows: 1fr auto auto auto 1fr;
+        column-gap: 1rem;
+    }
+    .MUS_DECK.is-bigart .MUS_DECKHEAD { display: contents; }
+    .MUS_DECK.is-bigart .MUS_DECKARTBOX { grid-column: 1; grid-row: 1 / -1; }
+    .MUS_DECK.is-bigart .MUS_DECKMETA   { grid-column: 2; grid-row: 2; }
+    .MUS_DECK.is-bigart .MUS_SEEK_DJ    { grid-column: 2; grid-row: 3; margin-top: 0.6rem; }
+    .MUS_DECK.is-bigart .MUS_TRANSPORT  { grid-column: 2; grid-row: 4; }
+}
 
 /*======================================================================
  *      The visualizer — the banner's one piece of live information
