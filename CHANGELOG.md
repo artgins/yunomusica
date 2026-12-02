@@ -6,6 +6,13 @@ Each release of `@yuneta/gobj-ui` reaches this app through gobj-ui's deploy
 round, which raises the range and the third number of the app's version, and
 builds, tests and deploys it; the line of each round is written here after it.
 
+## 2.37.45 — 2026-12-02
+
+- gobj-ui `^7.32.14`: a confirm dialog puts the answer that changes nothing on the left and
+  the action on the right, in the DOM too, and the red question opens with the focus on
+  cancel. This app shows no confirm dialog, so only the bundle changes. The locales test is green, and
+  the app is deployed.
+
 ## 2.37.44 — 2026-11-30
 
 - A tap on the cover of the player makes the cover large. The queue goes away, and the
