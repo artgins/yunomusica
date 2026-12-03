@@ -71,6 +71,7 @@ const TESTS = [
     {name: "keepplace", what: "el sitio dentro de una pista larga sobrevive a que maten la app"},
     {name: "listplace", what: "\u00b110 s, cada lista vuelve a su sitio, y dos recargas no lo pierden"},
     {name: "choices",   what: "la barra dice lo elegido: idioma, paleta y tema"},
+    {name: "preflang",  what: "un cambio de idioma se publica una vez, tambi\u00e9n desde Preferencias"},
     {name: "devmenu",   what: "el men\u00fa: desarrollo, mapa del sitio y ayuda, y un registro que sobrevive"},
     {name: "a11y",      what: "Escape cierra los diálogos, cada botón de fila lleva su fila, la ficha guarda el foco"},
     {name: "trace",     what: "lo que pasa fuera de la máquina no es un punto ciego"},
