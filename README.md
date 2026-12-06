@@ -324,6 +324,13 @@ Files are **never copied and never uploaded**. What goes into IndexedDB is a
   go in chunks of 250 per record, because a single record holding thousands of
   `File`s exceeds the structured-clone limit and the write is refused.
 
+To update a snapshot that came from a folder, use Rescan on its row and choose
+the same folder again. The new pick replaces the files of the snapshot. New
+tracks come in, and tracks that left the folder go. The source keeps its id, so
+its lists, plays, hearts and places stay. If you choose a folder with another
+name, nothing changes and the row tells you. A snapshot of loose files has no
+folder to choose again, so it has no Rescan.
+
 A saved list is a set of `(source, path)` pairs, not audio. If its source is not
 authorised in this session, the view says how many entries are missing instead
 of quietly playing a shorter list.
@@ -475,6 +482,7 @@ if it is missing, generates the fixtures if they are missing, starts
 | `firefox` | Firefox reads no music at all |
 | `fitmobile` | something runs off the side of a phone |
 | `queuereach` | on a short screen the queue gets a sliver and its rows cannot be reached |
+| `snaprescan` | Rescan on a folder snapshot does not ask for the folder, or the refill loses the source's id |
 | `preview` | the listening strip is unreadable, or its clock is the queue's |
 | `resume` | the track you come back to has no duration and does not sound |
 | `listplace` | ±10 s does not move the clock, a list played again starts from its first track, or a second reload loses the place |

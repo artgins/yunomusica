@@ -38,6 +38,7 @@ const TESTS = [
     {name: "fallback",  what: "idioma de entrada y dirección"},
     {name: "locales",   what: "los diez cat\u00e1logos completos, sin huecos ni marcadores perdidos"},
     {name: "rescan",    what: "reescanear deja la cola como estaba, menos lo que se fue"},
+    {name: "snaprescan", what: "releer una foto fija pide la carpeta y la rellena"},
     {name: "plural",    what: "una pista y tres pistas, en los diez idiomas"},
     {name: "navink",    what: "tinta del nav y de los botones primarios"},
     {name: "minink",    what: "tinta del botón del mini-reproductor"},

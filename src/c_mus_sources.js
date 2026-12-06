@@ -36,7 +36,7 @@ import {yui_shell_of, yui_shell_navigate} from "@yuneta/gobj-ui/src/c_yui_shell.
 import {
     subscribe_sources, all_sources, fsa_supported, is_persistent,
     is_durable, write_failed, is_blocked, diagnose,
-    add_dir, add_files, authorize, repick, scan, remove_source,
+    add_dir, add_files, authorize, repick, rescan, remove_source,
     source_notice, dismiss_notice, accept_notice,
 } from "./sources_store.js";
 
@@ -609,6 +609,9 @@ function build_source_row(gobj, s)
         $state = ["div", {class: "MUS_SRCSTATE is-warn", i18n: k}, t(k)];
     } else if(s.error) {
         $state = ["div", {class: "MUS_SRCSTATE is-warn", i18n: s.error}, t(s.error)];
+    } else if(s.snapshot === "folder") {
+        $state = ["div", {class: "MUS_SRCSTATE MUS_DIM", i18n: "snapshot rescan"},
+            t("snapshot rescan")];
     } else if(s.kind === "files") {
         $state = ["div", {class: "MUS_SRCSTATE MUS_DIM", i18n: "snapshot warning"},
             t("snapshot warning")];
@@ -647,9 +650,13 @@ function build_source_row(gobj, s)
             {click: () => authorize(s.id)}]);
     } else {
         if(s.rescannable) {
-            actions.push(["button", {class: "MUS_QBTN button", type: "button", ...named_for_src("rescan")},
+            /*  A folder is walked again; a snapshot asks for its folder
+                again (sources_store.rescan), inside this click so the
+                picker has the user's gesture. */
+            actions.push(["button", {class: "MUS_QBTN MUS_RESCAN button", type: "button",
+                                     ...named_for_src("rescan")},
                 [ico(P.refresh, 15), ["span", {i18n: "rescan"}, t("rescan")]],
-                {click: () => scan(s.id, true)}]);
+                {click: () => rescan(s.id)}]);
         }
         actions.push(["button", {class: "MUS_ADDSRC MUS_QBTN button", type: "button",
                                  ...disabled_if(!s.count), ...named_for_src("add to queue")},

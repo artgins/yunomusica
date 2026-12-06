@@ -210,12 +210,14 @@ const fr = {
         "another tab is holding it":
             "Un autre onglet de cette application est ouvert avec une version plus ancienne et retient la base de données. Fermez-le et rechargez cette page.",
         "sources do not persist":
-            "Ce navigateur ne peut pas conserver l'autorisation d'un dossier ; les fichiers choisis sont donc retenus comme une liste figée. Les morceaux ajoutés ensuite au dossier n'apparaîtront pas.",
+            "Ce navigateur ne peut pas conserver l'autorisation d'un dossier ; les fichiers choisis sont donc retenus comme une liste figée. Les morceaux ajoutés ensuite au dossier apparaissent avec « Relire » sur sa ligne.",
         "upload warning explained":
             "Votre navigateur va demander s’il faut « téléverser » le dossier. C’est sa formule générique pour « remettre ces fichiers à la page » : rien n’est envoyé nulle part, et il n’y a aucun serveur où l’envoyer.",
         "snapshot warning":
             "C'est un instantané : les fichiers ajoutés ensuite à ce dossier n'apparaîtront pas. Ajoutez-le de nouveau pour le rafraîchir.",
         "authorise":            "Autoriser",
+        "snapshot rescan":
+            "C'est un instantané du dossier : ce que vous y ajoutez ensuite arrive avec « Relire », qui vous demande de choisir à nouveau le dossier.",
         "rescan":               "Relire",
         "no sources yet":       "Pas encore de source.",
         "reading":              "Lecture…",
