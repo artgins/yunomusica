@@ -41,6 +41,7 @@ const TESTS = [
     {name: "snaprescan", what: "releer una foto fija pide la carpeta y la rellena"},
     {name: "plural",    what: "una pista y tres pistas, en los diez idiomas"},
     {name: "navink",    what: "tinta del nav y de los botones primarios"},
+    {name: "ghostink",  what: "la tinta de un bot\u00f3n fantasma (Borrar) se lee en las siete paletas"},
     {name: "minink",    what: "tinta del botón del mini-reproductor"},
     {name: "select",    what: "navegar no cambia lo que suena"},
     {name: "confirm",   what: "aviso antes de sustituir la cola, y s\u00f3lo ah\u00ed"},
