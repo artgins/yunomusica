@@ -6,6 +6,12 @@ Each release of `@yuneta/gobj-ui` reaches this app through gobj-ui's deploy
 round, which raises the range and the third number of the app's version, and
 builds, tests and deploys it; the line of each round is written here after it.
 
+## 2.37.53 — 2026-12-11
+
+- In Lists, the name of a saved list is larger and bolder than the buttons below it, in the strong text
+  color. Before, it had the size of the buttons and the plain gray of the text, so it was harder to read
+  than "Add to queue". A long name goes onto a second line. Before, the end of a long name was cut.
+
 ## 2.37.51 — 2026-12-06
 
 - Rescan is also on a folder that the browser gave as a snapshot (Firefox, a phone). A snapshot is the list
