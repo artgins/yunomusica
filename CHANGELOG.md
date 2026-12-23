@@ -6,6 +6,12 @@ Each release of `@yuneta/gobj-ui` reaches this app through gobj-ui's deploy
 round, which raises the range and the third number of the app's version, and
 builds, tests and deploys it; the line of each round is written here after it.
 
+## 2.37.65 — 2026-12-23
+
+- gobj-ui `^7.35.5`, through gobj-ui's deploy round: a new kind of table and new
+  checks for the tests, which the app does not use yet. No change of code in the
+  app.
+
 ## 2.37.64 — 2026-12-23
 
 - gobj-ui `^7.35.3`, through gobj-ui's deploy round: a maximized window no longer
