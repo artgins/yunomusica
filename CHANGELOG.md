@@ -6,6 +6,13 @@ Each release of `@yuneta/gobj-ui` reaches this app through gobj-ui's deploy
 round, which raises the range and the third number of the app's version, and
 builds, tests and deploys it; the line of each round is written here after it.
 
+## 2.37.70 — 2026-12-27
+
+- gobj-ui `^7.42.3`, through gobj-ui's deploy round: a confirmation can carry a
+  number in its title and in its buttons, and a table that is destroyed before
+  it is built is not built after. The app does not use them yet. i18next is
+  27.2.17 and vite is 8.4.6. No change of code in the app.
+
 ## 2.37.69 — 2026-12-27
 
 - gobj-ui `^7.42.2`, through gobj-ui's deploy round: a long text in a table of
